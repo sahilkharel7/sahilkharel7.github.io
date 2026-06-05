@@ -15,6 +15,11 @@ const Contact = () => {
               </a>
             </p>
             <h4>Education</h4>
+            <p>
+              B.A. in Computer Science & Economics — Columbia University
+              <br />
+              <span className="contact-edu-note">Expected Graduation: May 2028</span>
+            </p>
             <p>A.A. in Computer Science & Business — Montgomery College</p>
           </div>
           <div className="contact-box">

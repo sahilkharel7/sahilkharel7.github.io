@@ -30,8 +30,8 @@
 .carousel-track-container {
   overflow: hidden;
   width: 100%;
-  border-top: 1px solid #363636;
-  border-bottom: 1px solid #363636;
+  border-top: var(--cardBorder);
+  border-bottom: var(--cardBorder);
 }
 
 .carousel-track {
@@ -82,7 +82,7 @@
 }
 
 .carousel-category {
-  font-weight: 200;
+  font-weight: 400;
   color: #adacac;
   margin: 0;
   font-size: 16px;
@@ -101,7 +101,7 @@
 }
 
 .carousel-tools p {
-  font-weight: 200;
+  font-weight: 400;
   color: #adacac;
   margin: 6px 0 0;
   font-size: 15px;
