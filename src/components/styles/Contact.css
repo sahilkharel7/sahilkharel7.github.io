@@ -1,122 +1,100 @@
+/* Bottom padding keeps the footer clear of the fixed résumé pill. */
 .contact-section {
   margin: auto;
-  padding-bottom: 100px;
+  padding-bottom: 120px;
   margin-top: 100px;
   position: relative;
   z-index: 2;
   background-color: var(--backgroundColor);
 }
 
-.contact-section h3 {
-  font-size: 60px;
-  font-weight: 400;
-  text-transform: uppercase;
-  margin: 0;
-}
-
 .contact-flex {
-  display: flex;
-  justify-content: space-between;
-}
-
-.contact-flex h4 {
-  font-weight: 500;
-  margin: 0;
-  opacity: 0.6;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--hairline);
 }
 
 .contact-box {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
 }
 
-.contact-flex p {
-  margin-top: 10px;
-  margin-bottom: 20px;
+.contact-box h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--textTertiary);
 }
 
-.contact-edu-note {
-  font-size: 0.85em;
-  color: var(--accentColor);
-  font-weight: 400;
+.contact-box h3:not(:first-child) {
+  margin-top: 28px;
+}
+
+.contact-box p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.contact-edu + .contact-edu {
+  margin-top: 16px;
+}
+
+.contact-edu-degree {
+  font-weight: 500;
+}
+
+.contact-box .contact-edu-school {
+  font-size: 15px;
+  color: var(--textSecondary);
 }
 
 a.contact-social {
-  font-size: 25px;
-  border-bottom: 1px solid #ccc;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
-.contact-box h2 {
-  font-weight: 400;
-  font-size: 23px;
+.contact-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 80px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  color: var(--textTertiary);
+}
+
+.contact-footer p {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   margin: 0;
 }
 
-.contact-box h2>span {
-  color: var(--accentColor);
-}
-
-.contact-box h5 {
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 20px;
-  display: flex;
-  gap: 10px;
-  opacity: 0.5;
-}
-
-@media only screen and (max-width: 1600px) {
-  .contact-section h3 {
-    font-size: 50px;
-  }
-
-  .contact-box h2 {
-    font-size: 20px;
-  }
-
-  a.contact-social {
-    font-size: 22px;
-  }
-}
-
-@media only screen and (max-width: 1300px) {
-  .contact-section h3 {
-    font-size: 40px;
-  }
-
-  .contact-box h2 {
-    font-size: 18px;
-  }
-
-  a.contact-social {
-    font-size: 20px;
-  }
-
-  .contact-flex p {
-    margin-top: 0px;
-  }
-}
-
 @media only screen and (max-width: 900px) {
-  .contact-flex {
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .contact-flex p {
-    margin-bottom: 0px;
-  }
-
-  .contact-flex h4 {
-    margin-top: 20px;
-  }
-
   .contact-section {
     margin-top: 50px;
-    padding-bottom: 50px;
+    padding-bottom: 96px;
   }
 
-  .contact-container {
-    width: calc(100% - 25px);
+  .contact-flex {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .contact-footer {
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 48px;
   }
 }

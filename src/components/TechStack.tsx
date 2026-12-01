@@ -3,45 +3,73 @@ import Marquee from "react-fast-marquee";
 import { IconType } from "react-icons";
 import {
   SiPython,
-  SiJavascript,
+  SiR,
   SiTypescript,
-  SiReact,
+  SiJavascript,
+  SiOpenjdk,
+  SiCplusplus,
   SiNextdotjs,
+  SiReact,
   SiNodedotjs,
-  SiTensorflow,
   SiPandas,
   SiNumpy,
   SiScikitlearn,
+  SiTensorflow,
   SiMongodb,
-  SiGithub,
-  SiHtml5,
-  SiCss,
+  SiGooglecloud,
+  SiVercel,
+  SiGit,
+  SiJupyter,
 } from "react-icons/si";
-import { FaAws, FaDatabase, FaChartBar } from "react-icons/fa";
+import { FaAws, FaDatabase, FaFileExcel } from "react-icons/fa";
+// Tabler glyphs stand in for tools that have no Simple Icons mark
+import {
+  TbChartBar,
+  TbChartDots,
+  TbChartLine,
+  TbRobot,
+  TbAutomation,
+  TbTopologyStar3,
+  TbPlugConnected,
+} from "react-icons/tb";
+import { VscAzure } from "react-icons/vsc";
+import "./styles/TechStack.css";
 
 type Tech = { name: string; Icon: IconType };
 
-const techRow1: Tech[] = [
+const languagesAndFrameworks: Tech[] = [
   { name: "Python", Icon: SiPython },
-  { name: "JavaScript", Icon: SiJavascript },
-  { name: "TypeScript", Icon: SiTypescript },
-  { name: "React", Icon: SiReact },
-  { name: "Next.js", Icon: SiNextdotjs },
-  { name: "Node.js", Icon: SiNodedotjs },
   { name: "SQL", Icon: FaDatabase },
-  { name: "MongoDB", Icon: SiMongodb },
+  { name: "R", Icon: SiR },
+  { name: "TypeScript", Icon: SiTypescript },
+  { name: "JavaScript", Icon: SiJavascript },
+  { name: "Java", Icon: SiOpenjdk },
+  { name: "C++", Icon: SiCplusplus },
+  { name: "Next.js", Icon: SiNextdotjs },
+  { name: "React Native", Icon: SiReact },
+  { name: "Node.js", Icon: SiNodedotjs },
 ];
 
-const techRow2: Tech[] = [
-  { name: "TensorFlow", Icon: SiTensorflow },
+const dataAndPlatforms: Tech[] = [
   { name: "Pandas", Icon: SiPandas },
   { name: "NumPy", Icon: SiNumpy },
+  { name: "Matplotlib", Icon: TbChartLine },
   { name: "Scikit-Learn", Icon: SiScikitlearn },
-  { name: "Power BI", Icon: FaChartBar },
+  { name: "TensorFlow", Icon: SiTensorflow },
+  { name: "Power BI", Icon: TbChartBar },
+  { name: "Tableau", Icon: TbChartDots },
+  { name: "Excel", Icon: FaFileExcel },
+  { name: "Copilot Studio", Icon: TbRobot },
+  { name: "Power Automate", Icon: TbAutomation },
+  { name: "MongoDB", Icon: SiMongodb },
   { name: "AWS", Icon: FaAws },
-  { name: "GitHub", Icon: SiGithub },
-  { name: "HTML", Icon: SiHtml5 },
-  { name: "CSS", Icon: SiCss },
+  { name: "Google Cloud", Icon: SiGooglecloud },
+  { name: "Azure", Icon: VscAzure },
+  { name: "Vercel", Icon: SiVercel },
+  { name: "n8n", Icon: TbTopologyStar3 },
+  { name: "WebSockets", Icon: TbPlugConnected },
+  { name: "Git", Icon: SiGit },
+  { name: "Jupyter", Icon: SiJupyter },
 ];
 
 const TechPill = ({ name, Icon }: Tech) => (
@@ -64,7 +92,10 @@ const TechStack = () => {
 
   return (
     <div className="techstack" id="techstack">
-      <h2>My Techstack</h2>
+      <header className="section-head section-container">
+        <p className="section-eyebrow">Toolkit</p>
+        <h2 className="section-title">Tools I work with</h2>
+      </header>
       <div
         className="tech-marquees"
         role="list"
@@ -78,7 +109,7 @@ const TechStack = () => {
           play={play}
           pauseOnHover
         >
-          {techRow1.map((tech) => (
+          {languagesAndFrameworks.map((tech) => (
             <TechPill key={tech.name} {...tech} />
           ))}
         </Marquee>
@@ -90,7 +121,7 @@ const TechStack = () => {
           play={play}
           pauseOnHover
         >
-          {techRow2.map((tech) => (
+          {dataAndPlatforms.map((tech) => (
             <TechPill key={tech.name} {...tech} />
           ))}
         </Marquee>

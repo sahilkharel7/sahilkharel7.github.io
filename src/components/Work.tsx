@@ -1,31 +1,8 @@
 import { useState, useCallback } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
-
-const projects = [
-  {
-    title: "StudySync",
-    category: "AI-Powered Learning Platform",
-    tools: "Next.js, TypeScript, MongoDB, WebSockets, Google OAuth, Vercel",
-    image: "/images/studysync.png",
-    link: "https://study-sync.app",
-  },
-  {
-    title: "404: Driver Not Found",
-    category: "BCI Autonomous Driving System",
-    tools: "Python, Computer Vision, BCI Hardware, BeamNG.tech, IMU Data",
-    image: "/images/bci-driving.png",
-    link: "https://github.com/sahilkharel7/technica",
-  },
-  {
-    title: "QLess",
-    category: "Mobile Self-Checkout Platform",
-    tools: "React Native, Node.js, MongoDB, Stripe, Camera APIs",
-    image: "/images/qless.png",
-    link: "https://devpost.com/software/qless-qx90co",
-  },
-];
+import { MdArrowBack, MdArrowForward, MdArrowOutward } from "react-icons/md";
+import { projects } from "../data/resume";
 
 const Work = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -56,9 +33,10 @@ const Work = () => {
   return (
     <div className="work-section" id="work">
       <div className="work-container section-container">
-        <h2>
-          My <span>Work</span>
-        </h2>
+        <header className="section-head">
+          <p className="section-eyebrow">Projects</p>
+          <h2 className="section-title">Selected work</h2>
+        </header>
 
         <div className="carousel-wrapper">
           {/* Navigation Arrows */}
@@ -88,7 +66,7 @@ const Work = () => {
               }}
             >
               {projects.map((project, index) => (
-                <div className="carousel-slide" key={index}>
+                <div className="carousel-slide" key={project.title}>
                   <div className="carousel-content">
                     <div className="carousel-info">
                       <div className="carousel-number">
@@ -99,10 +77,29 @@ const Work = () => {
                         <p className="carousel-category">
                           {project.category}
                         </p>
-                        <div className="carousel-tools">
-                          <span className="tools-label">Tools & Features</span>
-                          <p>{project.tools}</p>
-                        </div>
+                        {project.recognition && (
+                          <p className="carousel-recognition">
+                            {project.recognition}
+                          </p>
+                        )}
+                        <p className="carousel-description">
+                          {project.description}
+                        </p>
+                        <ul className="carousel-tools" aria-label="Tools">
+                          {project.tools.map((tool) => (
+                            <li key={tool}>{tool}</li>
+                          ))}
+                        </ul>
+                        <a
+                          className="carousel-link"
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor="disable"
+                        >
+                          {project.linkLabel}
+                          <MdArrowOutward aria-hidden="true" />
+                        </a>
                       </div>
                     </div>
                     <div className="carousel-image-wrapper">
@@ -116,9 +113,9 @@ const Work = () => {
 
           {/* Dot Indicators */}
           <div className="carousel-dots">
-            {projects.map((_, index) => (
+            {projects.map((project, index) => (
               <button
-                key={index}
+                key={project.title}
                 className={`carousel-dot ${index === currentIndex ? "carousel-dot-active" : ""
                   }`}
                 onClick={() => goToSlide(index)}

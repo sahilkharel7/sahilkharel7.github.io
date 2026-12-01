@@ -1,9 +1,4 @@
 .career-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  place-items: center;
-  justify-content: center;
   position: relative;
   opacity: 1;
   height: auto;
@@ -12,84 +7,104 @@
   padding: 120px 0px;
 }
 
-.career-section h2 {
-  font-size: 70px;
-  line-height: 70px;
-  font-weight: 400;
-  text-align: center;
-  background: linear-gradient(0deg, #7fd8cb, #ffffff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  margin-top: 50px;
-  margin-bottom: 90px;
-}
-
-.career-section h2>span {
-  font-family: var(--fontSans);
-  font-weight: 300;
-}
-
+/* Left rail: the timeline runs down the left edge, entries sit to its right. */
 .career-info {
   position: relative;
   display: flex;
   flex-direction: column;
-  margin: 0px auto;
+  padding-left: 48px;
 }
 
+/* Meta comes after the body in the DOM (heading first); named areas keep it in the left column. */
 .career-info-box {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 50px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-areas: "meta body";
+  column-gap: 48px;
+  row-gap: 8px;
+  padding-bottom: 64px;
 }
 
-.career-info-box p {
-  width: 40%;
-  font-size: 18px;
-  font-weight: 300;
+.career-info-box:last-child {
+  padding-bottom: 0;
+}
+
+.career-meta {
+  grid-area: meta;
+}
+
+.career-body {
+  grid-area: body;
+}
+
+.career-meta p {
   margin: 0;
 }
 
-.career-info-in {
-  display: flex;
-  width: 40%;
-  justify-content: space-between;
-  gap: 50px;
+.career-period {
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--textPrimary);
+  font-variant-numeric: tabular-nums;
 }
 
-.career-info h3 {
-  font-size: 24px;
+.career-location {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--textTertiary);
+}
+
+.career-role {
   margin: 0;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.career-company {
+  margin: 6px 0 0;
+  font-size: 17px;
   font-weight: 500;
-  line-height: 1.3;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.career-info h4 {
-  font-size: 33px;
-  line-height: 30px;
-  letter-spacing: 0.8px;
-  font-weight: 500;
-  margin: 0;
-}
-
-.career-info h5 {
-  font-weight: 400;
-  letter-spacing: 0.7px;
-  font-size: 20px;
-  text-transform: capitalize;
-  margin: 10px 0px;
   color: var(--accentColor);
+}
+
+.career-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 680px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career-points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--textSecondary);
+}
+
+.career-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--textTertiary);
 }
 
 .career-timeline {
   position: absolute;
-  top: -50px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 3px;
+  top: 6px;
+  left: 0;
+  width: 2px;
   height: 100%;
   background-image: linear-gradient(to top,
       #14b8a6 20%,
@@ -145,36 +160,9 @@
 }
 
 @media only screen and (max-width: 1400px) {
-  .career-section h2 {
-    font-size: 50px;
-    line-height: 50px;
-  }
-
-  .career-info h4 {
-    font-size: 22px;
-    line-height: 24px;
-    width: 180px;
-  }
-
-  .career-info h5 {
-    font-size: 17px;
-  }
-
-  .career-info h3 {
-    font-size: 20px;
-  }
-
-  .career-info-box p {
-    font-size: 14px;
-  }
-
-  .career-info-in {
-    width: 45%;
-    gap: 20px;
-  }
-
-  .career-info-box p {
-    width: 45%;
+  .career-info-box {
+    grid-template-columns: 180px minmax(0, 1fr);
+    column-gap: 36px;
   }
 }
 
@@ -188,59 +176,42 @@
 }
 
 @media only screen and (max-width: 900px) {
+  .career-info {
+    padding-left: 28px;
+  }
+
   .career-info-box {
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 70px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "meta"
+      "body";
+    row-gap: 6px;
+    padding-bottom: 48px;
   }
 
-  .career-info-in,
-  .career-info-box p {
-    width: 100%;
-    padding-left: 10%;
-    box-sizing: border-box;
+  .career-meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 10px;
+    align-items: baseline;
   }
 
-  .career-timeline {
-    left: 0%;
+  .career-period {
+    font-size: 15px;
   }
 
-  .career-container {
-    width: calc(100% - 25px);
+  .career-location {
+    margin-top: 0;
+  }
+
+  .career-points li {
+    font-size: 16px;
   }
 }
 
 @media only screen and (max-width: 600px) {
-  .career-info {
-    margin: 0;
-  }
-
-  .career-section h2 {
-    width: 100%;
-    font-size: 45px;
-    line-height: 45px;
-    margin-top: 0px;
-  }
-
-  .career-info-in {
-    gap: 0px;
-  }
-
-  .career-info h3 {
-    font-size: 18px;
-  }
-
-  .career-info-in,
-  .career-info-box p {
-    padding-left: 5%;
-  }
-
   .career-section {
     padding-top: 90px;
     margin-top: -70px;
-
-    align-items: start;
-    place-items: inherit;
-    justify-content: left;
   }
 }

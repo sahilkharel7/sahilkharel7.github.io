@@ -8,16 +8,16 @@
   border-radius: 50px;
   pointer-events: none;
   z-index: 99;
-  background-color: #e6c3ff;
-  box-shadow: 0px 0px 30px 0px rgb(175, 131, 255);
-  mix-blend-mode: difference;
+  background-color: rgba(245, 245, 247, 0.22);
   transition: top 0.3s ease-out, left 0.3s ease-out, width 0.3s ease-out,
     height 0.3s ease-out;
 }
+/* Solid behind the social icons, which turn dark on hover. */
 .cursor-icons {
   top: 10px;
   left: 10px;
   height: calc(var(--cursorH) - 20px);
+  background-color: #f5f5f7;
   transition: all 0.5s ease-out, height 0.5s ease-in-out;
 }
 .cursor-disable {
@@ -25,6 +25,10 @@
 }
 @media only screen and (min-width: 600px) {
   .cursor-main {
+    --size: 36px;
+  }
+  /* The icon pill spans the full 50px column so no icon hangs off its edge. */
+  .cursor-main.cursor-icons {
     --size: 50px;
   }
   .cursor-disable {

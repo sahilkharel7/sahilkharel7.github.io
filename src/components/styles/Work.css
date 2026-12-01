@@ -6,17 +6,6 @@
   padding: 80px 0;
 }
 
-.work-section h2 {
-  font-size: 70px;
-  font-weight: 500;
-  margin-top: 0;
-  margin-bottom: 50px;
-}
-
-.work-section h2>span {
-  color: var(--accentColor);
-}
-
 .work-container {
   margin: auto;
 }
@@ -40,9 +29,10 @@
   will-change: transform;
 }
 
+/* Exactly one track width per slide, so translateX(-n * 100%) lands on slide n. */
 .carousel-slide {
-  min-width: 100%;
-  flex-shrink: 0;
+  flex: 0 0 100%;
+  min-width: 0;
   box-sizing: border-box;
   padding: 50px 0;
 }
@@ -56,59 +46,101 @@
 
 .carousel-info {
   flex: 1;
+  min-width: 0;
   display: flex;
-  gap: 30px;
+  gap: 28px;
   align-items: flex-start;
 }
 
 .carousel-number h3 {
-  font-size: 60px;
-  line-height: 1;
   margin: 0;
-  font-weight: 600;
-  opacity: 0.3;
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: var(--trackingDisplay);
+  color: var(--textTertiary);
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
 }
 
 .carousel-details {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: flex-start;
+  min-width: 0;
 }
 
 .carousel-details h4 {
-  font-size: 28px;
-  font-weight: 500;
   margin: 0;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: var(--trackingTitle);
 }
 
 .carousel-category {
+  margin: 8px 0 0;
+  font-size: 17px;
   font-weight: 400;
-  color: #adacac;
-  margin: 0;
-  font-size: 16px;
+  color: var(--textSecondary);
+}
+
+.carousel-recognition {
+  margin: 14px 0 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(94, 234, 212, 0.1);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--accentColor);
+}
+
+.carousel-description {
+  max-width: 520px;
+  margin: 16px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--textSecondary);
 }
 
 .carousel-tools {
-  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.carousel-tools .tools-label {
-  font-size: 14px;
-  font-weight: 400;
-  opacity: 0.6;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+.carousel-tools li {
+  padding: 4px 12px;
+  border: var(--cardBorder);
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
 }
 
-.carousel-tools p {
-  font-weight: 400;
-  color: #adacac;
-  margin: 6px 0 0;
-  font-size: 15px;
+.carousel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 24px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--accentColor);
+}
+
+.carousel-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .carousel-image-wrapper {
   flex: 1;
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -122,7 +154,7 @@
   z-index: 10;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #eae5ec;
+  color: var(--textPrimary);
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -184,11 +216,15 @@
 .work-image {
   display: flex;
   width: 100%;
+  min-width: 0;
   justify-content: center;
 }
 
 .work-image-in {
   position: relative;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .work-link {
@@ -230,7 +266,7 @@
 .work-image img {
   max-width: 100%;
   max-height: 400px;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 /* ── Responsive ── */
@@ -245,16 +281,12 @@
 }
 
 @media only screen and (max-width: 1400px) {
-  .work-section h2 {
-    font-size: 50px;
-  }
-
   .carousel-details h4 {
-    font-size: 22px;
+    font-size: 28px;
   }
 
   .carousel-number h3 {
-    font-size: 45px;
+    font-size: 36px;
   }
 
   .carousel-content {
@@ -304,17 +336,49 @@
     padding: 50px 0;
   }
 
-  .work-section h2 {
-    font-size: 40px;
-    margin-bottom: 30px;
+  /* Stack the index above the title so the details get the full width. */
+  .carousel-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .carousel-recognition {
+    border-radius: 10px;
+  }
+
+  /* Arrows move down to the dots row instead of covering slide content. */
+  .carousel-arrow {
+    top: auto;
+    bottom: 0;
+    transform: none;
+  }
+
+  .carousel-arrow-left {
+    left: 0;
+  }
+
+  .carousel-arrow-right {
+    right: 0;
+  }
+
+  .carousel-dots {
+    align-items: center;
+    min-height: 40px;
+    margin-top: 20px;
   }
 
   .carousel-number h3 {
-    font-size: 35px;
+    font-size: 28px;
   }
 
   .carousel-details h4 {
-    font-size: 20px;
+    font-size: 24px;
+  }
+
+  .carousel-category,
+  .carousel-description,
+  .carousel-link {
+    font-size: 16px;
   }
 
   .carousel-content {

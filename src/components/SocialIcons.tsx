@@ -4,9 +4,9 @@ import {
 } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import "./styles/SocialIcons.css";
-import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
-import HoverLinks from "./HoverLinks";
+import { profile } from "../data/resume";
+import ResumeMenu from "./ResumeMenu";
 
 const SocialIcons = () => {
   useEffect(() => {
@@ -59,32 +59,32 @@ const SocialIcons = () => {
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href="https://github.com/sahilkharel7" target="_blank">
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
             <FaGithub />
           </a>
         </span>
         <span>
-          <a href="https://www.linkedin.com/in/sahil-kharel-3b05ba28a/" target="_blank">
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
             <FaLinkedinIn />
           </a>
         </span>
         <span>
-          <a href="mailto:sahilkharel7@gmail.com">
+          <a href={`mailto:${profile.email}`} aria-label="Email">
             <MdEmail />
           </a>
         </span>
       </div>
-      <a
-        className="resume-button"
-        href="/resume.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <HoverLinks text="RESUME" />
-        <span>
-          <TbNotes />
-        </span>
-      </a>
+      <ResumeMenu />
     </div>
   );
 };

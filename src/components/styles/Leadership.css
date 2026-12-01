@@ -1,0 +1,105 @@
+.leadership-section {
+  position: relative;
+  z-index: 1;
+  background-color: var(--backgroundColor);
+  padding: 80px 0;
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.leadership-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border: var(--cardBorder);
+  border-radius: var(--cardRadius);
+  background: var(--cardBg);
+}
+
+.leadership-role,
+.leadership-honors-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accentColor);
+}
+
+/* The role follows its h3 in the DOM so the heading leads; order keeps it on top visually. */
+.leadership-role {
+  order: -1;
+}
+
+/* Undo the global heading tracking so this h3 renders exactly like the role eyebrows. */
+.leadership-honors-title {
+  letter-spacing: inherit;
+}
+
+.leadership-organization {
+  margin: 10px 0 0;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: var(--trackingTitle);
+}
+
+.leadership-organization svg {
+  margin-left: 4px;
+  font-size: 0.8em;
+  vertical-align: -0.05em;
+  color: var(--textTertiary);
+}
+
+.leadership-summary {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--textSecondary);
+}
+
+.leadership-honors {
+  display: flex;
+  flex-direction: column;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leadership-honors li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--textSecondary);
+}
+
+.leadership-honors li:last-child {
+  border-bottom: none;
+}
+
+@media only screen and (max-width: 1024px) {
+  .leadership-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .leadership-card-honors {
+    grid-column: 1 / -1;
+  }
+}
+
+@media only screen and (max-width: 700px) {
+  .leadership-section {
+    padding: 50px 0;
+  }
+
+  .leadership-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .leadership-card {
+    padding: 24px;
+  }
+}

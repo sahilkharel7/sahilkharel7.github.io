@@ -12,37 +12,34 @@
 .about-me {
   padding: 50px 0px;
   padding-bottom: 0;
-  width: 500px;
-  max-width: calc(100% - 15px);
+  width: 560px;
+  max-width: 100%;
 }
 .about-me h3 {
-  font-size: 25px;
-  text-transform: uppercase;
-  letter-spacing: 7px;
-  font-weight: 400;
+  margin: 0 0 20px;
+  font-size: clamp(17px, 1.4vw, 24px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--accentColor);
 }
 
+/* Two-tone paragraph: the lead sentence in primary, the rest in secondary. */
 .about-me p {
-  font-size: 33px;
+  margin: 0;
+  font-size: clamp(24px, 2.2vw, 40px);
+  line-height: 1.25;
   font-weight: 600;
-  line-height: 36px;
-  letter-spacing: 1px;
+  letter-spacing: -0.02em;
+  color: var(--textSecondary);
+}
+.about-lead {
+  color: var(--textPrimary);
 }
 
 @media only screen and (min-width: 600px) {
   .about-section {
     justify-content: center;
-  }
-}
-@media only screen and (min-width: 768px) {
-  .about-me {
-    width: 500px;
-    max-width: calc(100% - 70px);
-    transform: translateY(0%);
-  }
-  .about-section {
-    opacity: 1;
   }
 }
 @media only screen and (min-width: 1025px) {
@@ -56,16 +53,7 @@
   }
   .about-me {
     padding: 0px;
-    width: 50%;
-  }
-  .about-me p {
-    font-size: 1.9vw;
-    line-height: 2.3vw;
-  }
-}
-@media only screen and (min-width: 1950px) {
-  .about-me p {
-    font-size: 2.5rem;
-    line-height: 2.7rem;
+    width: 46%;
+    margin-right: 2%;
   }
 }

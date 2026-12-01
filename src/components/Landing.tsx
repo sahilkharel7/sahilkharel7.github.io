@@ -1,5 +1,9 @@
 import { PropsWithChildren } from "react";
+import { heroRoles, profile } from "../data/resume";
 import "./styles/Landing.css";
+
+const [firstName, lastName] = profile.name.split(" ");
+const [primaryRole, secondaryRole] = heroRoles;
 
 const Landing = ({ children }: PropsWithChildren) => {
   return (
@@ -7,22 +11,19 @@ const Landing = ({ children }: PropsWithChildren) => {
       <div className="landing-section" id="landingDiv">
         <div className="landing-container">
           <div className="landing-intro">
-            <h2>Hello! I'm</h2>
+            <h2>Hi, I'm</h2>
+            {/* The space keeps the name two words for screen readers. */}
             <h1>
-              SAHIL
+              {firstName}{" "}
               <br />
-              <span>KHAREL</span>
+              <span>{lastName}</span>
             </h1>
           </div>
           <div className="landing-info">
-            <h3>I am a</h3>
-            <h2 className="landing-info-h2">
-              <div className="landing-h2-1">Data Scientist</div>
-              <div className="landing-h2-2">AI Engineer</div>
-            </h2>
+            <h3>Focused on</h3>
             <h2>
-              <div className="landing-h2-info">AI Engineer</div>
-              <div className="landing-h2-info-1">Data Scientist</div>
+              <div className="landing-h2-info">{primaryRole}</div>
+              <div className="landing-h2-info-1">{secondaryRole}</div>
             </h2>
           </div>
         </div>
