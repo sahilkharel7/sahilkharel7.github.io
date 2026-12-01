@@ -1,391 +1,151 @@
+/* Two columns on the shared .section-container grid: the heading on the left edge clears the
+   3D character, the cards sit on the right edge. Cards size to their content, so nothing clips. */
 .whatIDO {
+  position: relative;
+  z-index: 9;
   display: flex;
   align-items: center;
-  justify-content: center;
-  place-items: center;
-  position: relative;
-  opacity: 1;
-  height: 100vh;
-  width: var(--cWidth);
-  max-width: 1920px;
-  margin: auto;
-  z-index: 9;
+  min-height: 100vh;
+  padding: 88px 0;
+  box-sizing: border-box;
 }
+
 .what-box {
-  width: 50%;
   display: flex;
-  justify-content: center;
-  position: relative;
-  z-index: 9;
+  width: 50%;
 }
-.what-box h2 {
+
+.what-box-cards {
+  justify-content: flex-end;
+}
+
+.what-box-title h2 {
+  margin: 0 0 100px;
   font-size: calc(4vw + 25px);
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.035em;
-  margin-right: 10%;
-  margin-bottom: 100px;
 }
-.what-box-in {
-  flex-direction: column;
-  height: 620px;
-  margin-left: 200px;
-  position: relative;
+
+.what-cards {
   display: flex;
-}
-.what-content {
-  width: 450px;
-  height: 33%;
-  min-height: 50%;
-  transition: 0.5s;
-  /* border: 0.5px dashed rgba(255, 255, 255, 0.3); */
-  position: relative;
-  padding: 50px;
-  box-sizing: border-box;
-}
-
-.what-noTouch:hover,
-.what-content-active {
-  min-height: 67%;
-  padding: 36px 50px;
-}
-
-.what-noTouch:hover ~ .what-content,
-.what-box-in:hover .what-noTouch:not(:hover),
-.what-content.what-sibling {
-  min-height: 33%;
-  padding: 10px 50px;
-}
-.what-content h3 {
-  font-size: 32px;
-  line-height: 1.1;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  flex-direction: column;
+  gap: 16px;
+  width: 460px;
+  max-width: 100%;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.what-content p {
-  margin: 14px 0;
-  font-size: 15px;
-  line-height: 1.47;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+
+/* Near-opaque fill with blur keeps text legible when the 3D scene passes behind a card. */
+.what-card {
+  padding: 24px 28px 28px;
+  border: var(--cardBorder);
+  border-radius: var(--cardRadius);
+  background: rgba(10, 14, 23, 0.78);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.what-index {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accentColor);
+}
+
+.what-card-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: var(--trackingTitle);
+  color: var(--textPrimary);
+}
+
+.what-card-description {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: var(--trackingBody);
   color: var(--textSecondary);
 }
-.what-content h4 {
-  margin: 6px 0 0;
-  font-size: 15px;
-  line-height: 1.3;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--textTertiary);
-}
-.what-content-in {
-  opacity: 0;
-  animation: whatFlicker 0.5s 1 forwards;
-  animation-delay: 1s;
-}
-@keyframes whatFlicker {
-  0%,
-  25%,
-  35%,
-  60% {
-    opacity: 0;
-  }
 
-  30%,
-  50%,
-  40%,
-  100% {
-    opacity: 1;
-  }
-}
-.what-content::before,
-.what-corner::before,
-.what-content::after,
-.what-corner::after {
-  content: "";
-  width: 10px;
-  height: 10px;
-  position: absolute;
-  border: 4px solid #fff;
-  opacity: 0;
-  animation: whatCorners 0.2s 1 forwards;
-  animation-delay: 0.5s;
-}
-@keyframes whatCorners {
-  100% {
-    opacity: 1;
-  }
-}
-.what-content::before {
-  top: -2px;
-  left: -2px;
-  border-right: none;
-  border-bottom: none;
-}
-.what-corner::before {
-  top: -2px;
-  right: -2px;
-  border-left: none;
-  border-bottom: none;
-}
-.what-content::after {
-  bottom: -2px;
-  left: -2px;
-  border-top: none;
-  border-right: none;
-}
-.what-corner::after {
-  bottom: -2px;
-  right: -2px;
-  border-left: none;
-  border-top: none;
-}
-.what-arrow {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  width: 25px;
-  height: 25px;
-  border: 1px solid #fff;
-}
-.what-arrow::before {
-  content: "";
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-45deg);
-  border-left: 1px solid #fff;
-  border-bottom: 1px solid #fff;
-  transition: 0.5s;
-  width: 10px;
-  height: 10px;
-}
-.what-noTouch:hover .what-arrow::before,
-.what-content-active .what-arrow::before {
-  transform: translate(-50%, -20%) rotate(-225deg);
-}
-.what-border1 {
-  position: absolute;
-  top: 0;
-  width: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  height: 100%;
-  transition: 0.5s;
-  max-width: 0%;
-  overflow: hidden;
-  opacity: 0.8;
-  animation: whatBorders 1.2s 1 forwards;
-}
-.what-border1 svg {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 450px;
-}
-.what-border2 {
-  position: absolute;
-  top: 50%;
-  width: 100%;
-  left: 0;
-  transform: translateY(-50%);
-  height: 100%;
-  max-height: 0%;
-  overflow: hidden;
-  transition: 0.5s;
-  opacity: 0.8;
-  animation: whatBorders 1.2s 1 forwards;
-}
-.what-border2 svg {
-  height: 100%;
-  top: 50%;
-  transform: translateY(-50%);
-  position: absolute;
-}
-.what-content-in {
-  height: 100%;
-  overflow: hidden;
-}
-.what-content-in h5 {
-  margin: 0 0 8px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--textTertiary);
-}
-@keyframes whatBorders {
-  80% {
-    opacity: 0.8;
-  }
-  100% {
-    max-height: 100%;
-    max-width: 100%;
-    opacity: 0.2;
-  }
-}
-.what-content-flex {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-}
 .what-tags {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  padding: 4px 12px;
-  background-color: rgba(255, 255, 255, 0.06);
-  border: var(--cardBorder);
-  border-radius: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
 }
-@media only screen and (max-width: 1600px) {
-  .what-box h2 {
-    margin-right: 18%;
-  }
-}
-@media only screen and (max-width: 1400px) {
-  .what-box h2 {
-    margin-right: 20%;
-  }
-  .what-box-in {
-    height: 540px;
-  }
-  .what-content h3 {
-    font-size: 28px;
-  }
-  .what-content {
-    padding: 30px;
-    width: 400px;
-  }
-  .what-content p {
-    font-size: 14px;
-  }
-  .what-noTouch:hover,
-  .what-content-active {
-    padding: 20px 30px;
-  }
 
-  .what-noTouch:hover ~ .what-content,
-  .what-box-in:hover .what-noTouch:not(:hover),
-  .what-content.what-sibling {
-    padding: 10px 30px;
-  }
-  .what-tags {
-    font-size: 12px;
+.what-tags li {
+  padding: 5px 12px;
+  border: var(--cardBorder);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--textPrimary);
+}
+
+@media only screen and (min-width: 1950px) {
+  .what-box-title h2 {
+    font-size: 7rem;
   }
 }
+
 @media only screen and (max-width: 1400px) {
-  .what-box-in {
-    margin-left: 50px;
-  }
-  .what-content {
-    width: 380px;
+  .what-cards {
+    width: 420px;
   }
 }
+
+/* Stack: heading above full-width cards. */
 @media only screen and (max-width: 1024px) {
   .whatIDO {
-    height: auto;
-    padding: 50px 0px;
-    padding-bottom: 50px;
-  }
-  .what-box-in {
-    height: 540px;
-    margin-left: -50px;
-  }
-  .what-content {
-    padding: 50px;
-    width: 500px;
-  }
-  .what-content p {
-    font-size: 15px;
-  }
-  .what-noTouch:hover,
-  .what-content-active {
-    min-height: 67%;
-    padding: 50px;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 80px 0;
   }
 
-  .what-noTouch:hover ~ .what-content,
-  .what-box-in:hover .what-noTouch:not(:hover),
-  .what-content.what-sibling {
-    min-height: 33%;
-    padding: 10px 50px;
-  }
-}
-@media only screen and (max-width: 900px) {
-  .whatIDO {
-    flex-direction: column;
-  }
-  .what-box h2 {
-    margin: 50px 0;
-    font-size: 56px;
-    line-height: 1;
-  }
-  .what-box:first-child {
-    justify-content: left;
-  }
-  .what-box:last-child {
-    height: 600px;
-  }
   .what-box {
-    width: 500px;
-    max-width: calc(100% - 50px);
-    margin: auto;
-  }
-  .what-content {
     width: 100%;
   }
-  .what-box-in {
-    margin-left: 0px;
-    height: 600px;
-  }
-  .what-content h5,
-  .what-content-flex {
-    opacity: 0;
-    transition: 0.3s;
-  }
-  .what-noTouch:hover h5,
-  .what-content-active h5,
-  .what-noTouch:hover .what-content-flex,
-  .what-content-active .what-content-flex {
-    opacity: 1;
-  }
-  .what-content {
-    padding: 30px;
-  }
-  .what-content p {
-    font-size: 14px;
-  }
-  .what-noTouch:hover,
-  .what-content-active {
-    padding: 10px 30px;
-  }
-  .what-tags {
-    font-size: 12px;
+
+  .what-box-title h2 {
+    margin: 0 0 40px;
+    font-size: clamp(48px, 9vw, 72px);
   }
 
-  .what-noTouch:hover ~ .what-content,
-  .what-box-in:hover .what-noTouch:not(:hover),
-  .what-content.what-sibling {
-    padding: 5px 30px;
+  .what-box-cards {
+    justify-content: flex-start;
   }
-  .what-content h3 {
-    font-size: 26px;
+
+  .what-cards {
+    width: 100%;
   }
 }
+
 @media only screen and (max-width: 550px) {
-  .whatIDO {
-    place-items: inherit;
-    align-items: start;
-    justify-content: left;
+  .what-card {
+    padding: 24px;
   }
-  .what-box {
-    max-width: 100%;
-    margin: 0;
+
+  .what-card-title {
+    font-size: 22px;
   }
-}
-@media only screen and (min-width: 1950px) {
-  .what-box h2 {
-    font-size: 7rem;
+
+  .what-card-description {
+    font-size: 15px;
+  }
+
+  .what-tags li {
+    font-size: 12px;
   }
 }

@@ -15,7 +15,6 @@ export interface Education {
 
 export interface Capability {
   title: string;
-  subtitle: string;
   description: string;
   tags: string[];
 }
@@ -74,7 +73,11 @@ export const resumes: ResumeFile[] = [
   { label: "Consulting résumé", href: "/Sahil_Kharel_Resume_Consulting.pdf" },
 ];
 
-export const heroRoles = ["AI Engineering", "Data Science"] as const;
+// Hero states the field of study, not a job title.
+export const hero = {
+  eyebrow: "Studying at Columbia",
+  lines: ["Economics &", "Data Science"],
+} as const;
 
 export const about = {
   lead: "Economics and Data Science junior at Columbia University.",
@@ -97,39 +100,35 @@ export const education: Education[] = [
 
 export const capabilities: Capability[] = [
   {
-    title: "AI Engineering",
-    subtitle: "Agents, pipelines, and products",
+    title: "Build with AI",
     description:
-      "Designing and building LLM agents, retrieval systems, and machine learning models, then deploying them as full-stack products and internal tools.",
+      "I build LLM agents, data pipelines, and full-stack apps that people use at work, from a Teams app that answers CRM questions to a multi-LLM pipeline that structures research data.",
     tags: [
-      "Generative AI",
-      "Agentic AI",
-      "LLM Fine-Tuning",
-      "RAG",
-      "Vector Databases",
-      "NLP",
-      "Computer Vision",
       "Python",
       "TypeScript",
       "Next.js",
+      "LLM Agents",
+      "RAG",
+      "LLM Fine-Tuning",
+      "NLP",
+      "Computer Vision",
+      "MongoDB",
+      "Copilot Studio",
     ],
   },
   {
-    title: "Data & Strategy",
-    subtitle: "Analytics, process, and research",
+    title: "Analyze & improve",
     description:
-      "Turning data into decisions: mapping business processes, building Power BI and DAX analytics, and measuring impact with regression and difference-in-differences.",
+      "I map business processes, build Power BI and DAX analytics, and test questions with regression and difference-in-differences, then turn the findings into recommendations.",
     tags: [
       "Process Mapping",
       "Stakeholder Interviews",
-      "Workflow Automation",
       "Power BI & DAX",
-      "Tableau",
       "Excel",
-      "Power Automate",
-      "Copilot Studio",
+      "Tableau",
       "SQL",
       "R",
+      "Power Automate",
       "Financial Modeling",
       "Difference-in-Differences",
     ],

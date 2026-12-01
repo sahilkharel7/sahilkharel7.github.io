@@ -1,9 +1,8 @@
 import { PropsWithChildren } from "react";
-import { heroRoles, profile } from "../data/resume";
+import { hero, profile } from "../data/resume";
 import "./styles/Landing.css";
 
 const [firstName, lastName] = profile.name.split(" ");
-const [primaryRole, secondaryRole] = heroRoles;
 
 const Landing = ({ children }: PropsWithChildren) => {
   return (
@@ -20,10 +19,13 @@ const Landing = ({ children }: PropsWithChildren) => {
             </h1>
           </div>
           <div className="landing-info">
-            <h3>Focused on</h3>
+            <h3>{hero.eyebrow}</h3>
             <h2>
-              <div className="landing-h2-info">{primaryRole}</div>
-              <div className="landing-h2-info-1">{secondaryRole}</div>
+              {hero.lines.map((line) => (
+                <span className="landing-h2-line" key={line}>
+                  {line}
+                </span>
+              ))}
             </h2>
           </div>
         </div>
